@@ -1,0 +1,78 @@
+To perform API Testing using Postman and REST Assured on below application
+ https://dummy.restapiexample.com/
+Postman testing of all the below end points
+RestAssured Java code for all the endpoints
+Create New Postman Collection - Phase3 Project
+Create a new Maven Project
+Group name : com.simplilearn
+Artifact name :  Phase3-Project1
+Add all the rest assured dependency 
+Use Restassured BDD 
+
+
+
+
+Test 1 :  _01GetAllEmployee
+https://dummy.restapiexample.com/api/v1/employees
+Get all the employees
+Check the status code is 200
+
+
+Test 2:  _02GetSingleEmployee
+
+
+https://dummy.restapiexample.com/api/v1/employee/1
+Get Single employe
+Check the status code is 200
+Validate the employee name is employee_name: Tiger Nixon
+
+
+Test 3:  _03CreateEmployee
+
+
+https://dummy.restapiexample.com/api/v1/create
+{
+	"name":"Tod Jackson",
+"salary":"123",
+	"age":"23"
+}
+Validate the response code is 201
+Validate status should be success
+Save the employee id in a global variable called emp_id
+
+
+Test 4:   _04DeleteEmployee
+https://dummy.restapiexample.com/api/v1/delete/{emp_id}
+Validate the status code is 200
+Validate the message shows as "successfully! deleted Records"
+
+
+Test 5: _05TestDeletedEmployee
+https://dummy.restapiexample.com/api/v1/employee/{emp_id}
+Get Single employe
+Check the status code is 200
+Data should come as null
+
+
+//======================================================================
+
+
+Project-2
+
+Description
+
+
+Testing the CRUD Operations in Postman on below application:
+https://reqres.in/
+Send a GET request using Postman to API and check list of users
+Validate the Status codes generated for the above requests
+Sending a POST request using Postman to API to add user and check the response.
+Write automation script for GET Request using Rest Assured BDD
+Write automation script for POST Request using Rest Assured BDD
+Load Testing
+Create a New Test Plan - Phase3-Project
+Add the Thread group
+Endpoints
+https://reqres.in/api/users?page=2
+Perform the load testing using 10 concurrent threads
+Create the Tree Report and Summary Report

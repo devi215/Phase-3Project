@@ -1,0 +1,74 @@
+package restAPIBDD_Proj2;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.testng.annotations.Test;
+
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+
+public class Proj2 {
+	public  int eid;
+	
+	@Test
+public void getSingleUser() {
+		
+	
+		RestAssured.given()
+					.baseUri("https://reqres.in/api/users")
+					.when()
+					.get("2")
+					.then()
+					.log()
+					.all()
+					.statusCode(200);
+					
+		
+	}
+	@Test
+	public void getAllUser() {
+		
+		
+		RestAssured.given()
+					.param("page", "2")
+					.baseUri("https://reqres.in/api/users")
+					.when()
+					.get()
+					.then()
+					.log()
+					.all()
+					.statusCode(200);
+					
+		
+	}
+	
+	@Test
+public void createEmployee() {
+		
+		String BaseURI = "https://reqres.in/api/users";
+		
+		Map<String, Object> Headers = new HashMap<>();
+		Headers.put("Content-Type", ContentType.JSON);
+		Headers.put("Accept", ContentType.JSON);
+		Headers.put("X-api-key", "reqres-free-v1");
+		
+		Map<String,String> Body = new HashMap<>();
+		Body.put("name", "Bob");
+		Body.put("job", "Assistant");
+				
+		RestAssured.given()
+					.headers(Headers)
+					.body(Body)
+					.baseUri(BaseURI)
+					.when()
+					.post()
+					.then()
+					.log()
+					.all()
+					.statusCode(201);
+					
+					
+				}
+	
+}

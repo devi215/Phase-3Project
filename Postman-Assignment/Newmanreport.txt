@@ -1,0 +1,45 @@
+Newman Report
+CollectionAssignment-1TimeTue Oct 28 2025 11:17:02 GMT+0000 (Greenwich Mean Time)Exported withNewman v6.2.1  TotalFailedIterations10Requests40Prerequest Scripts00Test Scripts40Assertions50 Total run duration508msTotal data received2.1KB (approx)Average response time24ms Total Failures0
+
+Requests
+Get All Employees
+MethodGETURLhttp://localhost:8088/employees  Mean time per request46ms
+Mean size per request1.84KB
+ 
+Total passed tests1Total failed tests0
+ 
+Status code200
+ Tests
+Name	Pass count	Fail count
+Validate Status code is 200	1	0
+Get Single Employee
+MethodGETURLhttp://localhost:8088/employees/1  Mean time per request17ms
+Mean size per request87B
+ 
+Total passed tests1Total failed tests0
+ 
+Status code200
+ Tests
+Name	Pass count	Fail count
+Validate Status code is 200	1	0
+Create Employee
+MethodPOSTURLhttp://localhost:8088/employees  Mean time per request22ms
+Mean size per request89B
+ 
+Total passed tests1Total failed tests0
+ 
+Status code201
+ Tests
+Name	Pass count	Fail count
+Validate Status code is 201	1	0
+Get Single Employee
+MethodGETURLhttp://localhost:8088/employees/23  Mean time per request14ms
+Mean size per request89B
+ 
+Total passed tests2Total failed tests0
+ 
+Status code200
+ Tests
+Name	Pass count	Fail count
+Validate Status code is 200	1	0
+Your test name	1	0

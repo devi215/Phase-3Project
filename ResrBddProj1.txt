@@ -1,0 +1,109 @@
+package restAPIBDD_Proj1;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.apache.http.HttpStatus;
+import org.hamcrest.Matchers;
+import org.testng.annotations.Test;
+
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+
+public class Proj1{
+	public  int eid;
+	@Test
+	public void getAllEmployee() {
+		
+		
+		RestAssured.given()
+					.baseUri("https://dummy.restapiexample.com/api/v1/employees")
+					.when()
+					.get()
+					.then()
+					.log()
+					.all()
+					.statusCode(200);
+					
+		
+	}
+	
+	// With path parameter
+	
+	@Test
+	public void getSingleEmployee() {
+		
+		RestAssured.given()
+					.baseUri("https://dummy.restapiexample.com/api/v1/employee")
+					.when()
+					.get("1")
+					.then()
+					.log()
+					.all()
+					.statusCode(200)
+					.body("data.employee_name", Matchers.equalTo("Tiger Nixon"));
+					
+
+	}
+	@Test
+	public void createEmployee() {
+		
+		String BaseURI = "https://dummy.restapiexample.com/api/v1/create";
+		
+		Map<String, Object> Headers = new HashMap<>();
+		Headers.put("Content-Type", ContentType.JSON);
+		Headers.put("Accept", ContentType.JSON);
+		
+		Map<String,String> Body = new HashMap<>();
+		Body.put("name", "Lata");
+		Body.put("salary", "15000");
+		Body.put("age", "27");
+		
+		eid = RestAssured.given()
+					.headers(Headers)
+					.body(Body)
+					.baseUri(BaseURI)
+					.when()
+					.post()
+					.then()
+					.log()
+					.all()
+					.statusCode(200).extract().path("data.id")
+					;
+					System.out.print("Empid:"+eid);
+				}
+	
+	@Test
+	public void deleteEmployee() {
+	
+		RestAssured.given()
+					.baseUri("https://dummy.restapiexample.com/api/v1/delete/"+eid)
+					.when()
+					.delete()
+					.then()
+					.log()
+					.all()
+					.statusCode(200)
+					;
+					
+
+	}
+	
+	@Test
+	public void getDeletedEmployee() {
+		
+		RestAssured.given()
+					.baseUri("https://dummy.restapiexample.com/api/v1/employee"+eid)
+					.when()
+					.get()
+					.then()
+					.log()
+					.all()
+					.statusCode(200)
+					;
+					
+
+	}
+	
+
+}

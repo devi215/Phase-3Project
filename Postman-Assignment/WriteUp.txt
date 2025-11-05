@@ -1,0 +1,29 @@
+ Postman Assignment
+
+
+Create a new collection : Assignment
+Get Request : Get All Employee
+Endpoint : http://localhost:8088/employees
+Validate the response code is 200
+Get Request : Get Single Employee
+http://localhost:8088/employees/1
+Validate the response code is 200
+Post Request :  Create Employee
+http://localhost:8088/employees
+Response code is 201
+Also save the generated employee id in Global variable call EmpId
+Body 
+{
+"firstName" : "Rajesh",
+"lastName" : "Roy",
+"email" : "Rajesh@gmail.com",
+"salary" : "10000"
+}
+Get Request : Get Single Employee
+http://localhost:8088/employees/{{EmpId}}
+Validate the response code is 200
+Validate the first Name is coming as Rajesh
+
+Export your collection as Json file
+Run collection using newman and generate the HTML report
+
